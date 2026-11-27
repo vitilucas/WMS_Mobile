@@ -1,0 +1,29 @@
+{
+	"project_info": {
+		"project_number": "11761858014",
+		"project_id": "hpro-wms-app",
+		"storage_bucket": "hpro-wms-app.appspot.com"
+	},
+	"client": [
+		{
+			"client_info": {
+				"mobilesdk_app_id": "1:11761858014:android:4c4243897689a4aeb7594f",
+				"android_client_info": {
+					"package_name": "br.com.hpro.hpro_wms_mobile"
+				}
+			},
+			"oauth_client": [],
+			"api_key": [
+				{
+					"current_key": "AIzaSyAqAZJ8OsxlT8sSt_xiXP4URN33Uy1oEr4"
+				}
+			],
+			"services": {
+				"appinvite_service": {
+					"other_platform_oauth_client": []
+				}
+			}
+		}
+	],
+	"configuration_version": "1"
+}

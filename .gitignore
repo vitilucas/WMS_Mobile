@@ -1,0 +1,39 @@
+# Dependency directories
+node_modules/
+
+# Logs
+logs
+*.log
+*-debug.log*
+*-error.log*
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Expo
+.expo/
+expo-env.d.ts
+
+# Next
+.next/
+next-env.d.ts
+
+# Build
+build/
+dist/
+out/
+
+# Mobile
+*.aab
+*.apk
+*.ipa
+*.tar.gz
+
+# Environments
+.env*.local
+# .env*
+
+# OS
+.DS_Store
+desktop.ini
+thumbs.db

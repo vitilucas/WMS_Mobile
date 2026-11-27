@@ -1,0 +1,34 @@
+{
+	"cli": {
+		"version": ">= 2.9.0"
+	},
+	"build": {
+		"development": {
+			"developmentClient": true,
+			"distribution": "internal"
+		},
+		"preview": {
+			"channel": "preview",
+			"distribution": "internal",
+			"android": {
+				"buildType": "apk"
+			},
+			"ios": {
+				"simulator": true
+			}
+		},
+		"production": {
+			"channel": "production",
+			"distribution": "store",
+			"android": {
+				"buildType": "app-bundle"
+			},
+			"ios": {
+				"simulator": false
+			}
+		}
+	},
+	"submit": {
+		"production": {}
+	}
+}

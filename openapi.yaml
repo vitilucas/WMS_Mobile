@@ -1,0 +1,769 @@
+openapi: 3.0.0
+info:
+  title: HPro WMS API
+  description: API for Warehouse Management System
+  version: 1.0.0
+servers:
+  - url: http://localhost:85
+    description: Servidor de desenvolvimento
+  - url: https://gestaohpro.com.br:30449
+    description: Servidor de testes
+paths:
+  /$log:
+    get:
+      operationId: log_get
+      description: Log
+      tags:
+        - log
+      summary: Log
+      responses:
+        "200":
+          description: Log response
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Some text...
+  /$test:
+    get:
+      operationId: test_get
+      description: Test
+      tags:
+        - test
+      summary: Test
+      responses:
+        "200":
+          description: Test response
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: OK
+  /$status:
+    get:
+      operationId: status_get
+      description: Status
+      tags:
+        - status
+      summary: Status
+      responses:
+        "200":
+          description: Status response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  companyName:
+                    type: string
+                    example: Cliente de teste
+                  serviceName:
+                    type: string
+                    example: Warehouse Management System
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: 9999-12-31T23:59:59.999Z
+  /$flow_get:
+    get:
+      operationId: flow_get
+      description: Flow
+      tags:
+        - flow
+      summary: Flow
+      responses:
+        "200":
+          description: Flow response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  schema:
+                    type: string
+                    description: Schema
+                    example: Ph2
+  /$auth_signin:
+    post:
+      operationId: auth_signin_post
+      description: SignIn
+      tags:
+        - auth
+      summary: SignIn
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                app:
+                  type: string
+                  description: Código do aplicativo
+                  example: WMS
+                ide:
+                  type: string
+                  description: Identificador
+                  example: 123
+                usr:
+                  type: string
+                  description: Nome de usuário do sistema
+                  example: Ricardo
+                pwd:
+                  type: string
+                  description: Senha do usuário do sistema
+                  example: 123
+      responses:
+        "200":
+          description: SignIn response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  emp:
+                    type: integer
+                    example: 123
+                  empdes:
+                    type: string
+                    example: ADR LOGISTICA E DEPÓSITO LTDA
+                  usr:
+                    type: string
+                    example: RICARDO
+                  usrdes:
+                    type: string
+                    example: RICARDO CAVALCANTI COSTA
+                  tok:
+                    type: string
+                    example: TOKEN_STRING
+  /$tag_mat:
+    post:
+      operationId: tag_mat_post
+      description: Tag Material
+      tags:
+        - tag
+      summary: Tag Material
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                bar:
+                  type: string
+                  description: Código de barras
+                  example: 12345678901234567890
+      responses:
+        "200":
+          description: Tag Material response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tip:
+                    description: Tipo
+                    type: string
+                    example: eti
+                  qtd:
+                    description: Quantidade
+                    type: number
+                    example: 999.99
+                  mat:
+                    description: Material
+                    type: integer
+                    example: 123456
+                  matdes:
+                    description: Descrição do material
+                    type: string
+                    example: Material de teste
+                  matpis:
+                    description: Tipo de pistolagem
+                    type: string
+                    example: Individual
+  /$tag_des:
+    post:
+      operationId: tag_des_post
+      description: Tag Position
+      tags:
+        - tag
+      summary: Tag Position
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  description: Token
+                  type: string
+                  example:
+                emp:
+                  description: Empresa
+                  type: integer
+                  example: 123
+                bar:
+                  description: Código de barras
+                  type: string
+                  example: 12345678901234567890
+      responses:
+        "200":
+          description: Tag Position response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  emp:
+                    description: Empresa
+                    type: integer
+                    example: 123
+                  cod:
+                    description: Código
+                    type: integer
+                    example: 123
+                  des:
+                    description: Descrição
+                    type: string
+                    example: Depósito de teste
+                  sig:
+                    description: Sigla
+                    type: string
+                    example: DPT
+                  bar:
+                    description: Código de barras
+                    type: string
+                    example: 12345678901234567890
+                  dep:
+                    description: Depósito
+                    type: integer
+                    example: 123
+                  depdes:
+                    description: Descrição do depósito
+                    type: string
+                    example: Depósito de teste
+  /$wms_lii_create:
+    post:
+      operationId: wms_lii_create_post
+      description: Create Lii
+      tags:
+        - wms_lii
+      summary: Create Lii
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  description: Token
+                  type: string
+                  example:
+                emp:
+                  description: Empresa
+                  type: integer
+                  example: 123
+                dep:
+                  description: Depósito
+                  type: integer
+                  example: 123
+                num:
+                  description: Número
+                  type: string
+                  example: 24000001
+                ori:
+                  description: Depósito de origem
+                  type: integer
+                  example: 123
+                mat:
+                  description: Material
+                  type: integer
+                  example: 123456
+                qtd:
+                  description: Quantidade
+                  type: number
+                  example: 999.99
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: Create Lii response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  emp:
+                    description: Empresa
+                    type: integer
+                    example: 123
+                  dep:
+                    description: Depósito
+                    type: integer
+                    example: 123
+                  num:
+                    description: Número
+                    type: string
+                    example: 24000001
+                  seq:
+                    description: Sequência
+                    type: integer
+                    example: 10
+                  qtd:
+                    description: Quantidade
+                    type: number
+                    example: 999.99
+                  ori:
+                    description: Depósito de origem
+                    type: integer
+                    example: 123
+                  orides:
+                    description: Descrição do depósito de origem
+                    type: string
+                    example: Depósito de teste
+                  des:
+                    description: Depósito de destino
+                    type: integer
+                    example: 123
+                  desdes:
+                    description: Descrição do depósito de destino
+                    type: string
+                    example: Depósito de teste
+                  mat:
+                    description: Material
+                    type: integer
+                    example: 132456
+                  matdes:
+                    description: Descrição do material
+                    type: string
+                    example: Material de teste
+  /$wms_lii_delete:
+    post:
+      operationId: wms_lii_delete_post
+      description: Delete Lii
+      tags:
+        - wms_lii
+      summary: Delete Lii
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  description: Token
+                  type: string
+                  example:
+                emp:
+                  description: Empresa
+                  type: integer
+                  example: 123
+                dep:
+                  description: Depósito
+                  type: integer
+                  example: 123
+                num:
+                  description: Número
+                  type: string
+                  example: 24000001
+                items:
+                  description: Itens
+                  type: array
+                  example: []
+                  items:
+                    type: string
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: Delete Lii response
+  /$wms_lii_list:
+    post:
+      operationId: wms_lii_list_post
+      description: List Lii
+      tags:
+        - wms_lii
+      summary: List Lii
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  description: Token
+                  type: string
+                  example:
+                emp:
+                  description: Empresa
+                  type: integer
+                  example: 123
+                dep:
+                  description: Depósito
+                  type: integer
+                  example: 123
+                num:
+                  description: Número
+                  type: string
+                  example: 24000001
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: List Lii response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hlii:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        emp:
+                          description: Empresa
+                          type: integer
+                          example: 123
+                        dep:
+                          description: Depósito
+                          type: integer
+                          example: 123
+                        num:
+                          description: Número
+                          type: string
+                          example: 24000001
+                        seq:
+                          description: Sequência
+                          type: integer
+                          example: 123
+                        qtd:
+                          description: Quantidade
+                          type: number
+                          example: 999.99
+                        ori:
+                          description: Depósito de origem
+                          type: integer
+                          example: 123
+                        orides:
+                          description: Descrição do depósito de origem
+                          type: string
+                          example: Depósito de teste
+                        des:
+                          description: Depósito de destino
+                          type: integer
+                          example: 123
+                        desdes:
+                          description: Descrição do depósito de destino
+                          type: string
+                          example: Depósito de teste
+                        mat:
+                          description: Material
+                          type: integer
+                          example: 123456
+                        matdes:
+                          description: Descrição do material
+                          type: string
+                          example: Material de teste
+  /$wms_lii_update:
+    post:
+      operationId: wms_lii_update_post
+      description: Update Lii
+      tags:
+        - wms_lii
+      summary: Update Lii
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                dep:
+                  type: integer
+                  description: Depósito
+                  example: 123
+                num:
+                  type: string
+                  description: Número
+                  example: 24000001
+                des:
+                  type: integer
+                  description: Destino
+                  example: 123
+                items:
+                  type: array
+                  items:
+                    type: string
+                  description: Itens
+                  example: []
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: Update Lii response
+  /$wms_rol_create:
+    post:
+      operationId: wms_rol_create_post
+      description: Create Rol
+      tags:
+        - wms_rol
+      summary: Create Rol
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                dep:
+                  type: integer
+                  description: Depósito
+                  example: 123
+                loa:
+                  type: integer
+                  description: Local de armazenagem
+                  example: 123
+                mat:
+                  type: integer
+                  description: Material
+                  example: 49818
+                qtd:
+                  type: number
+                  description: Quantidade
+                  example: 999.99
+      responses:
+        "200":
+          description: Create Rol response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Inclusão relizada com sucesso
+  /$wms_lis_create:
+    post:
+      operationId: wms_lis_create_post
+      description: Create Lis
+      tags:
+        - wms_lis
+      summary: Create Lis
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                dep:
+                  type: integer
+                  description: Depósito
+                  example: 123
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: Create Lis response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  emp:
+                    type: integer
+                    example: 123
+                  dep:
+                    type: integer
+                    example: 123
+                  num:
+                    type: string
+                    example: 24000001
+                  cad:
+                    type: string
+                    example: 31/12/9999
+  /$wms_lis_delete:
+    post:
+      operationId: wms_lis_delete_post
+      description: Delete Lis
+      tags:
+        - wms_lis
+      summary: Delete Lis
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                dep:
+                  type: integer
+                  description: Depósito
+                  example: 123
+                num:
+                  type: string
+                  description: Número
+                  example: 24000001
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: Delete Lis response
+  /$wms_lis_finalize:
+    post:
+      operationId: wms_lis_finalize_post
+      description: Finalize Lis
+      tags:
+        - wms_lis
+      summary: Finalize Lis
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                dep:
+                  type: integer
+                  description: Depósito
+                  example: 123
+                num:
+                  type: string
+                  description: Número
+                  example: 24000001
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: Finalize Lis response
+  /$wms_lis_list:
+    post:
+      operationId: wms_lis_list_post
+      description: List Lis
+      tags:
+        - wms_lis
+      summary: List Lis
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tok:
+                  type: string
+                  description: Token
+                  example:
+                emp:
+                  type: integer
+                  description: Empresa
+                  example: 123
+                dep:
+                  type: integer
+                  description: Depósito
+                  example: 123
+                operation:
+                  type: string
+                  description: Operação (Coletor, Transferência)
+                  example: Coletor
+      responses:
+        "200":
+          description: List Lis response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hlis:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        emp:
+                          type: integer
+                          example: 123
+                        dep:
+                          type: integer
+                          example: 123
+                        num:
+                          type: string
+                          example: 24000001
+                        cad:
+                          type: string
+                          example: 31/12/9999
+                        qtd:
+                          type: number
+                          example: 999.99
+tags:
+  - name: log
+    description: Logs
+  - name: test
+    description: Teste
+  - name: status
+    description: Status
+  - name: auth
+    description: Autenticação
+  - name: tag
+    description: Tags
+  - name: wms_lii
+    description: Itens da lista de transferência
+  - name: wms_rol
+    description: Rolos
+  - name: wms_lis
+    description: Lista de transferência

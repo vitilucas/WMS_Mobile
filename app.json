@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "HPro WMS Mobile",
+    "description": "HPro WMS Mobile",
+    "slug": "hpro-wms-mobile",
+    "scheme": "hpro-wms-mobile",
+    "version": "1.0.6",
+    "owner": "hpro",
+    "newArchEnabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "userInterfaceStyle": "light",
+    "icon": "./assets/images/icon.png",
+    "orientation": "portrait",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/3070b980-b915-416f-aecf-5f8ad911b496"
+    },
+    "android": {
+      "googleServicesFile": "./google-services.json",
+      "package": "br.com.hpro.hpro_wms_mobile",
+      "versionCode": 6
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.hpro.hpro-wms-mobile",
+      "buildNumber": "1.0.6"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3070b980-b915-416f-aecf-5f8ad911b496"
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
